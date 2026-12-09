@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>My Profile</title>
+
+</head>
+
+<body>
+
+    <h1>My Personal Profile</h1>
+
+    <h2>Hello Everyone!</h2>
+
+    <p>My name is Siri.</p>
+
+    <p>I am a student.</p>
+
+    <p>My hobbies are dancing, singing and reading.</p>
+
+    <h2>My Favourite Things</h2>
+
+    <ul>
+
+        <li>Dancing</li>
+
+        <li>Music</li>
+
+        <li>Travelling</li>
+
+    </ul>
+
+    <h2>Thank You!</h2>
+
+</body>
+
+</html>
