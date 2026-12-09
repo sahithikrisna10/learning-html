@@ -1,0 +1,7 @@
+Day 1 - Git and Github 
+- Git tracks changes to my code 
+- Git adds stages changes
+- Git commit saves them 
+- Git push uploads commits to Github
+- Git pull downloads new changes 
+- Git clone copies a repository to my computer 
