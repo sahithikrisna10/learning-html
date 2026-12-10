@@ -1,7 +1,7 @@
 • Colours:
- color, background-color
-• Fonts:
- font-family, font-size, font-weight
+ color,background-color
+• Fonts: 
+font-family, font-size, font-weight
 • Spacing: 
 margin (outside), padding (inside)
 • Flexbox:
