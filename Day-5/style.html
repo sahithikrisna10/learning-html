@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>JS on the page</title>
+<style>
+  body { font-family: Arial; max-width: 400px; margin: 30px auto; }
+  button { padding: 8px 14px; margin: 4px; cursor: pointer; }
+  input { padding: 8px; margin: 4px 0; width: 100%; box-sizing: border-box; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+  <h2>JavaScript on the page</h2>
+
+  <!-- Click counter -->
+  <button id="countBtn">Clicked 0 times</button>
+
+  <!-- Show / hide -->
+  <button id="toggleBtn">Show / Hide form</button>
+
+  <form id="myForm" class="hidden">
+    <input id="name" placeholder="Your name" required>
+    <input id="email" type="email" placeholder="Your email" required>
+    <button type="submit">Submit</button>
+  </form>
+
+  <p id="message"></p>
+
+<script>
+  // 1. Click counter
+  let count = 0;
+  const countBtn = document.getElementById("countBtn");
+  countBtn.addEventListener("click", () => {
+    count++;
+    countBtn.textContent = "Clicked " + count + " times";
+  });
+
+  // 2. Show and hide
+  const form = document.getElementById("myForm");
+  document.getElementById("toggleBtn").addEventListener("click", () => {
+    form.classList.toggle("hidden");
+  });
+
+  // 3. Form handling + local storage
+  const message = document.getElementById("message");
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const data = {
+      name: document.getElementById("name").value,
+      email: document.getElementById("email").value
+    };
+    localStorage.setItem("user", JSON.stringify(data));
+    message.textContent = "Saved! Welcome, " + data.name;
+    form.reset();
+  });
+
+  // 4. Load saved data on page open
+  const saved = JSON.parse(localStorage.getItem("user"));
+  if (saved) {
+    message.textContent = "Welcome back, " + saved.name;
+  }
+</script>
+</body>
+</html>
