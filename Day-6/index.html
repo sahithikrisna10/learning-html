@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>To-Do List</title>
+<style>
+  body { font-family: Arial; max-width: 400px; margin: 30px auto; }
+  input { padding: 8px; width: 65%; }
+  button { padding: 8px 12px; cursor: pointer; }
+  li { margin: 8px 0; cursor: pointer; }
+  li.done { text-decoration: line-through; color: gray; }
+</style>
+</head>
+<body>
+  <h2>My To-Do List</h2>
+  <input id="taskInput" placeholder="Add a task">
+  <button id="addBtn">Add</button>
+  <ul id="list"></ul>
+
+<script>
+  let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+  const list = document.getElementById("list");
+  const input = document.getElementById("taskInput");
+
+  function save() {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+  }
+
+  function render() {
+    list.innerHTML = "";
+    tasks.forEach((task, i) => {
+      const li = document.createElement("li");
+      li.textContent = task.text + " ";
+      if (task.done) li.classList.add("done");
+
+      li.addEventListener("click", () => {
+        tasks[i].done = !tasks[i].done;
+        save(); render();
+      });
+
+      const del = document.createElement("button");
+      del.textContent = "X";
+      del.addEventListener("click", (e) => {
+        e.stopPropagation();
+        tasks.splice(i, 1);
+        save(); render();
+      });
+
+      li.appendChild(del);
+      list.appendChild(li);
+    });
+  }
+
+  document.getElementById("addBtn").addEventListener("click", () => {
+    if (input.value.trim() === "") return;
+    tasks.push({ text: input.value, done: false });
+    input.value = "";
+    save(); render();
+  });
+
+  render();
+</script>
+</body>
