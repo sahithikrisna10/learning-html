@@ -1,0 +1,140 @@
+
+/* Basic Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+/* Body */
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f0ff;
+  color: #25213a;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 8%;
+  background: white;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.logo {
+  color: #7041d8;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+nav a {
+  text-decoration: none;
+  color: #333;
+  margin-left: 25px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #7041d8;
+}
+
+/* Profile Section */
+.profile {
+  text-align: center;
+  padding: 130px 20px;
+  min-height: 75vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.welcome {
+  color: #7041d8;
+  letter-spacing: 3px;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.profile h1 {
+  font-size: 45px;
+  margin-bottom: 15px;
+}
+
+.profile h1 span {
+  color: #7041d8;
+}
+
+.profile h2 {
+  color: #555;
+  font-size: 25px;
+  margin-bottom: 20px;
+}
+
+.profile p {
+  line-height: 1.8;
+  font-size: 16px;
+  max-width: 550px;
+}
+
+/* Button */
+.btn {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 13px 28px;
+  background: #7041d8;
+  color: white;
+  text-decoration: none;
+  border-radius: 25px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #5125ad;
+  transform: translateY(-3px);
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 25px;
+  background: #25213a;
+  color: white;
+  font-size: 14px;
+}
+
+/* Mobile Responsive Design */
+@media (max-width: 600px) {
+  .header {
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  nav a {
+    margin: 0 8px;
+    font-size: 14px;
+  }
+
+  .profile {
+    padding: 90px 20px;
+  }
+
+  .profile h1 {
+    font-size: 32px;
+  }
+
+  .profile h2 {
+    font-size: 21px;
+  }
+
+  .profile p {
+    font-size: 14px;
+  }
+}
