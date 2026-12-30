@@ -1,21 +1,35 @@
 
-import Header from "./Header.jsx";
-import Profile from "./profile.jsx";
-import Footer from "./footer.jsx";
-import "./App.css";
+import { useState, useEffect } from "react";
 
 function App() {
+  const [name, setName] = useState("");
+  const [message, setMessage] = useState("");
+
+  useEffect(() => {
+    console.log("Name changed:", name);
+  }, [name]);
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    setMessage("Hello " + name + "!");
+  }
+
   return (
     <div>
-      <Header />
+      <h1>React Form</h1>
 
-      <Profile
-        name="Sahithi"
-        role="React Developer"
-        description="I am learning React and building beautiful websites using components, JSX and CSS."
-      />
+      <form onSubmit={handleSubmit}>
+        <input
+          type="text"
+          placeholder="Enter your name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+        />
 
-      <Footer />
+        <button type="submit">Submit</button>
+      </form>
+
+      <h3>{message}</h3>
     </div>
   );
 }
